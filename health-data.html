@@ -38,10 +38,11 @@
     <h1>Jotzi Health & Data</h1>
 
     <div class="card">
+      <p><strong>Last updated:</strong> December 2, 2026</p>
       <p><strong>Publisher:</strong> Ocoee Studios LLC</p>
     </div>
 
-    <h2>Apple Health integration</h2>
+    <h2>Apple Health integration (iOS)</h2>
     <p>
       Jotzi can optionally read the following data from Apple Health to display wellness
       context in the Companion section of the app:
@@ -55,17 +56,32 @@
       <li>Blood oxygen (SpO2)</li>
     </ul>
 
-    <h2>Read-only access</h2>
+    <h2>Read-only access (iOS)</h2>
     <p>
       Jotzi only reads health data. It never writes to or modifies your Apple Health records.
-      The native HealthKit integration requests read permission only (toShare is nil).
+      The native HealthKit integration requests read permission only.
+    </p>
+
+    <h2>Wear OS heart rate (Android)</h2>
+    <p>
+      On Android, the Jotzi Wear OS companion app can optionally read your heart rate from
+      the watch's built-in sensor using the Body Sensors permission. Heart rate is used only
+      to choose the companion character's mood — it is not a medical feature. Jotzi asks your
+      permission before reading heart rate, and you can revoke access at any time in your
+      watch settings. Heart rate data stays on the watch and phone and is never uploaded or
+      shared with any third party.
     </p>
 
     <h2>Permission and control</h2>
     <p>
-      Jotzi requests your permission before accessing any health data. You can grant or deny
-      access to individual health categories. You can change or revoke health permissions at
-      any time in iOS Settings → Privacy & Security → Health → Jotzi.
+      <strong>iOS:</strong> Jotzi requests your permission before accessing any health data.
+      You can grant or deny access to individual health categories. You can change or revoke
+      health permissions at any time in iOS Settings → Privacy & Security → Health → Jotzi.
+    </p>
+    <p>
+      <strong>Android:</strong> The Wear OS app asks for Body Sensors permission before reading
+      heart rate. You can revoke this permission at any time in your watch's Settings → Apps →
+      Jotzi → Permissions.
     </p>
 
     <h2>How health data is used</h2>
@@ -77,16 +93,23 @@
 
     <h2>Data stays on your device</h2>
     <p>
-      Health data read from Apple Health is not stored persistently by Jotzi, is not sent to
-      any server, and is not shared with any third party including Ocoee Studios. It is read
-      on demand and displayed in the app.
+      Health data is not stored persistently by Jotzi, is not sent to any server, and is not
+      shared with any third party including Ocoee Studios. It is read on demand and displayed
+      in the app.
     </p>
 
-    <h2>Apple Watch</h2>
+    <h2>Apple Watch (iOS)</h2>
     <p>
       The Jotzi Apple Watch companion app displays your active reminders and lets you act on
       them from your wrist. The Watch app receives reminder data from the iPhone via
-      WatchConnectivity. No health data is sent to or displayed on the Watch app.
+      WatchConnectivity. No health data is sent to or displayed on the Apple Watch app.
+    </p>
+
+    <h2>Wear OS watch (Android)</h2>
+    <p>
+      The Jotzi Wear OS companion app displays your active reminders and wellness data synced
+      from the phone, and reads heart rate directly from the watch sensor. Reminder and wellness
+      data is sent from the phone via the Wear OS Data Layer. All data stays on your devices.
     </p>
 
     <h2>App data storage</h2>
@@ -99,7 +122,7 @@
 
     <h2>Data export</h2>
     <p>
-      Jotzi Pro includes a data export feature that creates a backup file of your reminders,
+      Jotzi includes a data export feature that creates a backup file of your reminders,
       notes, and lists. Health data is not included in exports. Exported files stay on your
       device unless you choose to share them.
     </p>
